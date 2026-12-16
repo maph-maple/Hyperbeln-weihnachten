@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Klassenziel – Sterne für den Weihnachtsmann</title>
+<style>
+  :root{--navy:#1F3864;--gold:#BF8F00;--goldhell:#FFF2CC;--gruen:#548235;--grau:#7F7F7F;--orange:#C55A11}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{font-family:Calibri, Carlito, "Segoe UI", -apple-system, system-ui, sans-serif;background:var(--navy);color:#fff;
+       display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4vh;overflow:hidden}
+  h1{font-size:5vw;margin:0;text-align:center;font-weight:700}
+  .zahl{font-size:9vw;font-weight:700;display:flex;align-items:center;gap:2vw;line-height:1}
+  .zahl img{height:8vw}
+  .zahl small{font-size:4.5vw;opacity:.75;font-weight:400}
+  .bahn{position:relative;width:84vw;height:16vw}
+  .spur{position:absolute;left:0;right:7vw;bottom:2vw;height:2.4vw;border-radius:2vw;background:rgba(255,255,255,.18)}
+  .fuell{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:2vw;background:linear-gradient(90deg,#F2C14E,#FFD966);transition:width 1.2s ease}
+  .schlitten{position:absolute;bottom:3.2vw;width:13vw;left:0;transition:left 1.2s ease;transform:translateX(-45%)}
+  .baum{position:absolute;right:0;bottom:0;height:15vw}
+  .geschafft{font-size:4vw;font-weight:700;color:#FFD966;min-height:5vw;text-align:center}
+  .zahnrad{position:fixed;right:14px;bottom:12px;background:transparent;color:rgba(255,255,255,.45);border:1px solid rgba(255,255,255,.3);border-radius:8px;padding:6px 10px;font:inherit;font-size:14px;cursor:pointer}
+  #lehrer{position:fixed;right:14px;bottom:52px;background:#fff;color:#262626;border-radius:12px;padding:14px;width:270px;box-shadow:0 4px 20px rgba(0,0,0,.35);display:none}
+  #lehrer.offen{display:block}
+  #lehrer label{display:block;font-size:15px;margin:6px 0 2px}
+  #lehrer input{width:100%;font:inherit;font-size:17px;padding:6px 8px;border:1px solid #bbb;border-radius:8px}
+  #lehrer .reihe{display:flex;gap:8px;margin-top:10px}
+  #lehrer button{flex:1;font:inherit;font-size:15px;font-weight:700;border:0;border-radius:8px;padding:9px 6px;cursor:pointer;color:#fff;background:var(--navy)}
+  #lehrer button.rot{background:#C00000}
+  #info{font-size:14px;color:var(--grau);margin-top:8px;min-height:18px}
+  .offline{position:fixed;left:14px;bottom:12px;font-size:14px;color:#FFD966;display:none}
+</style>
+</head>
+<body>
+  <h1 id="titel">Wir sammeln Sterne für den Weihnachtsmann</h1>
+  <div class="zahl"><img src="bilder/stern.png" alt=""><span id="sterne">0</span><small>/ <span id="ziel">50</span></small></div>
+  <div class="bahn">
+    <div class="spur"><div class="fuell" id="fuell"></div></div>
+    <img class="schlitten" id="schlitten" src="bilder/schlitten.png" alt="">
+    <img class="baum" src="bilder/tannenbaum.png" alt="">
+  </div>
+  <div class="geschafft" id="geschafft"></div>
+
+  <button class="zahnrad" id="zahnrad">Einstellungen</button>
+  <div id="lehrer">
+    <label for="pin">Lehrer-PIN</label><input id="pin" type="password" inputmode="numeric" autocomplete="off">
+    <label for="zielEingabe">Ziel (Anzahl Sterne)</label><input id="zielEingabe" type="number" min="1" max="10000" value="50">
+    <div class="reihe"><button id="zielSetzen">Ziel setzen</button><button class="rot" id="reset">Auf 0 setzen</button></div>
+    <div id="info"></div>
+  </div>
+  <div class="offline" id="offline">Keine Verbindung zum Zähler</div>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+// Klassenname optional über die Adresse: klassenziel.html?klasse=8a
+const klasse = new URLSearchParams(location.search).get("klasse");
+if (klasse) $("titel").textContent = `Die ${klasse.slice(0, 12)} sammelt Sterne für den Weihnachtsmann`;
+
+function zeige(d){
+  if (!d || typeof d.sterne !== "number") return;
+  $("sterne").textContent = d.sterne;
+  $("ziel").textContent = d.ziel;
+  $("zielEingabe").placeholder = d.ziel;
+  const anteil = Math.min(1, d.sterne / d.ziel);
+  $("fuell").style.width = (anteil*100) + "%";
+  // Schlitten fährt auf der Spur bis zum Baum
+  const bahn = document.querySelector(".spur").clientWidth;
+  $("schlitten").style.left = (anteil*bahn) + "px";
+  $("geschafft").textContent = d.sterne >= d.ziel ? "Geschafft! Der Weihnachtsmann ist gerettet!" : "";
+}
+function abfragen(){
+  fetch("sterne.php", {cache:"no-store"})
+    .then(r => { if (!r.ok) throw 0; return r.json(); })
+    .then(d => { $("offline").style.display = "none"; zeige(d); })
+    .catch(() => { $("offline").style.display = "block"; });
+}
+function lehrerAktion(aktion){
+  const body = new URLSearchParams({aktion, pin: $("pin").value, ziel: $("zielEingabe").value});
+  fetch("sterne.php", {method:"POST", body, cache:"no-store"})
+    .then(r => r.json().then(d => ({ok: r.ok, d})))
+    .then(({ok, d}) => { $("info").textContent = ok ? "Gespeichert." : "PIN falsch."; if (ok) zeige(d); })
+    .catch(() => { $("info").textContent = "Keine Verbindung."; });
+}
+$("zahnrad").addEventListener("click", () => $("lehrer").classList.toggle("offen"));
+$("zielSetzen").addEventListener("click", () => lehrerAktion("ziel"));
+$("reset").addEventListener("click", () => lehrerAktion("reset"));
+window.addEventListener("resize", abfragen);
+abfragen();
+setInterval(abfragen, 2500);
+</script>
+</body>
+</html>

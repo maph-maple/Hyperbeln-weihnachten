@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="referrer" content="no-referrer">
+<!-- Datenschutz: Die Seite lädt nur Dateien vom eigenen Server (keine externen Schriften, kein Tracking, keine Cookies). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Hyperbel-Fangen</title>
+<style>
+  :root{
+    --navy:#1F3864; --hellblau:#DEEBF7; --orange:#C55A11; --gruen:#548235; --rot:#C00000;
+    --grau:#7F7F7F; --text:#262626; --gold:#BF8F00; --hell:#F4F7FB;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{font-family:Calibri, Carlito, "Segoe UI", -apple-system, system-ui, sans-serif;color:var(--text);
+       background:var(--hell);-webkit-user-select:none;user-select:none;touch-action:manipulation;
+       display:flex;flex-direction:column}
+  header{background:var(--navy);color:#fff;display:flex;align-items:center;gap:16px;padding:8px 16px;flex:0 0 auto}
+  header h1{font-size:22px;margin:0;font-weight:700;letter-spacing:.2px}
+  .badge{background:#fff;color:var(--navy);border-radius:999px;padding:3px 12px;font-weight:700;font-size:15px}
+  .spacer{flex:1}
+  .sterne{display:flex;align-items:center;gap:6px;font-weight:700;font-size:18px}
+  .sterne img{height:24px}
+  .klasse{font-size:14px;opacity:.9;font-weight:400}
+  main{flex:1;display:flex;gap:14px;padding:12px;min-height:0}
+  #buehne{flex:1;display:flex;align-items:center;justify-content:center;min-width:0;min-height:0}
+  #ggbRahmen{background:#fff;border-radius:12px;box-shadow:0 2px 10px rgba(31,56,100,.15);overflow:hidden;position:relative}
+  #laden{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--grau);font-size:18px}
+  aside{width:290px;flex:0 0 290px;display:flex;flex-direction:column;gap:10px;overflow:auto}
+  .karte{background:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 2px 10px rgba(31,56,100,.10)}
+  .karte h2{margin:0 0 6px;font-size:17px;color:var(--navy)}
+  .auftrag{font-size:16px;line-height:1.35;margin:0}
+  .term{font-size:24px;display:flex;align-items:center;justify-content:center;gap:6px;padding:2px 0 0;color:#2F5597;font-weight:700;min-height:58px}
+  .bruch{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:21px}
+  .bruch .z{padding:0 6px}
+  .bruch .n{border-top:2px solid currentColor;padding:0 6px}
+  .regler{margin:6px 0 10px}
+  .regler .kopf{display:flex;justify-content:space-between;align-items:baseline;font-size:18px;margin-bottom:4px}
+  .regler .kopf b{font-size:20px;color:var(--navy)}
+  .reihe{display:flex;align-items:center;gap:8px}
+  .knopfklein{width:40px;height:40px;border-radius:10px;border:2px solid var(--navy);background:#fff;color:var(--navy);font-size:24px;font-weight:700;line-height:1;cursor:pointer}
+  .knopfklein:active{background:var(--hellblau)}
+  input[type=range]{flex:1;-webkit-appearance:none;appearance:none;height:8px;border-radius:4px;background:var(--hellblau);outline:none}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--navy);border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+  input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--navy);border:3px solid #fff}
+  label.check{display:flex;align-items:center;gap:8px;font-size:16px;margin-top:2px}
+  label.check input{width:22px;height:22px;accent-color:var(--orange)}
+  .asy{font-size:16px;color:var(--orange);margin:6px 0 0 30px;line-height:1.4}
+  .knopf{display:block;width:100%;border:0;border-radius:12px;padding:12px;font-size:20px;font-weight:700;font-family:inherit;cursor:pointer}
+  .knopf+.knopf,.knopf+.zwei{margin-top:8px}
+  .zwei{display:flex;gap:8px}
+  .zwei .knopf{margin:0;font-size:15px;padding:8px 6px;line-height:1.15}
+  .los{background:var(--orange);color:#fff}
+  .los:disabled{opacity:.5}
+  .neben{background:#fff;color:var(--navy);border:2px solid var(--navy);font-size:17px;padding:9px}
+  .weiter{background:var(--gruen);color:#fff}
+  #meldung{font-size:17px;line-height:1.35;min-height:24px;border-radius:10px;padding:0}
+  #meldung.gut{background:#E2EFDA;border-left:6px solid var(--gruen);padding:10px 12px}
+  #meldung.schlecht{background:#FBE5D6;border-left:6px solid var(--orange);padding:10px 12px}
+  .versteckt{display:none!important}
+  @media (max-width: 900px){
+    main{flex-direction:column;overflow:auto}
+    #buehne{flex:0 0 auto}
+    aside{width:auto;flex:0 0 auto;flex-direction:row;flex-wrap:wrap}
+    aside .karte{flex:1 1 260px}
+  }
+</style>
+<script src="GeoGebra/deployggb.js"></script>
+</head>
+<body>
+<header>
+  <h1>Hyperbel-Fangen</h1>
+  <span class="badge" id="levelBadge">Level 1 · Schornstein</span>
+  <span class="spacer"></span>
+  <span class="sterne" title="Deine Sterne"><img src="bilder/stern.png" alt=""><span id="meineSterne">0</span></span>
+  <span class="klasse versteckt" id="klasseAnzeige"></span>
+</header>
+
+<main>
+  <div id="buehne"><div id="ggbRahmen"><div id="laden">GeoGebra wird geladen …</div><div id="ggb"></div></div></div>
+
+  <aside>
+    <div class="karte">
+      <h2>Mission <span id="missionNr">1</span> von <span id="missionAnz">5</span></h2>
+      <p class="auftrag">Der Weihnachtsmann fliegt auf seiner Reisehöhe. Stelle b und c so ein, dass seine Hyperbel genau in den Schornstein führt.</p>
+    </div>
+
+    <div class="karte">
+      <div class="term" id="term"></div>
+      <div class="regler">
+        <div class="kopf"><span>b</span><b id="bWert">0</b></div>
+        <div class="reihe">
+          <button class="knopfklein" data-ziel="b" data-schritt="-0.5" aria-label="b verkleinern">−</button>
+          <input type="range" id="bRegler" min="-10" max="10" step="0.5" value="0">
+          <button class="knopfklein" data-ziel="b" data-schritt="0.5" aria-label="b vergrößern">+</button>
+        </div>
+      </div>
+      <div class="regler">
+        <div class="kopf"><span>c</span><b id="cWert">0</b></div>
+        <div class="reihe">
+          <button class="knopfklein" data-ziel="c" data-schritt="-0.5" aria-label="c verkleinern">−</button>
+          <input type="range" id="cRegler" min="-8" max="6" step="0.5" value="0">
+          <button class="knopfklein" data-ziel="c" data-schritt="0.5" aria-label="c vergrößern">+</button>
+        </div>
+      </div>
+      <label class="check"><input type="checkbox" id="asyCheck" checked> Asymptoten zeigen</label>
+      <div class="asy" id="asyText"></div>
+    </div>
+
+    <div class="karte">
+      <button class="knopf los" id="losKnopf">Losfliegen!</button>
+      <button class="knopf weiter versteckt" id="weiterKnopf">Nächstes Haus →</button>
+      <div class="zwei">
+        <button class="knopf neben" id="startKnopf">Zurück zum Start</button>
+        <button class="knopf neben" id="resetKnopf">Hyperbel zurücksetzen</button>
+      </div>
+    </div>
+
+    <div id="meldung" aria-live="polite"></div>
+  </aside>
+</main>
+
+<script>
+"use strict";
+/* ============================================================
+   Einstellungen
+   ============================================================ */
+const WELT   = {xmin:-12, xmax:12, ymin:-11, ymax:7};   // fester Ausschnitt (4:3), Boden = ymin
+const K      = 2;        // Größe des Schlittens
+const KH     = 1.8;      // Größe des Hauses
+const START_X = WELT.xmin + 0.94*K + 0.5;               // Schlitten ganz links mit etwas Abstand
+const TEMPO  = 7;
+const SCHORNSTEIN_Y = WELT.ymin + 3.13*KH;              // Oberkante der Schornsteinöffnung        // Einheiten pro Sekunde entlang der Kurve
+
+// Level 1: feste Missionen (noch ohne Zufall). bF = Verschiebung in x, cF = Reisehöhe
+const MISSIONEN = [
+  {bF:-2,   cF: 3  },
+  {bF:-5.5, cF: 1.5},
+  {bF: 1,   cF: 4.5},
+  {bF:-7.5, cF:-1  },
+  {bF:-0.5, cF: 2.5}
+];
+
+/* ============================================================
+   Zustand
+   ============================================================ */
+let api = null;
+let nr = 0;                       // aktuelle Mission
+let a = 1, b = 0, c = 0;
+let fliegt = false, animId = null;
+let geschafft = new Set();
+let meineSterne = 0;
+const $ = id => document.getElementById(id);
+
+/* ============================================================
+   Hilfsfunktionen
+   ============================================================ */
+const zahl = v => { const r = Math.round(v*100)/100; return (r < 0 ? "−" : "") + String(Math.abs(r)).replace(".", ","); };
+function termHTML(a, b, c){
+  let nenner = "x";
+  if (b > 0) nenner += " + " + zahl(b);
+  if (b < 0) nenner += " − " + zahl(-b);
+  let rest = "";
+  if (c > 0) rest = "+ " + zahl(c);
+  if (c < 0) rest = "− " + zahl(-c);
+  return `<span>f(x) =</span><span class="bruch"><span class="z">${zahl(a)}</span><span class="n">${nenner}</span></span><span>${rest}</span>`;
+}
+const f  = x => a/(x+b) + c;
+const fs = x => -a/((x+b)*(x+b));
+function meldung(text, art){
+  const m = $("meldung"); m.innerHTML = text; m.className = art || "";
+}
+
+/* ============================================================
+   GeoGebra steuern
+   ============================================================ */
+function setzeSchlitten(x, y, ux, uy){
+  api.setCoords("P", x, y);
+  api.setCoords("u", ux, uy);
+}
+function schlittenZumStart(){
+  stoppeFlug();
+  setzeSchlitten(START_X, MISSIONEN[nr].cF, 1, 0);
+  api.setVisible("Schlitten", true);
+}
+function zeigeWerte(){
+  $("bWert").textContent = zahl(b);
+  $("cWert").textContent = zahl(c);
+  $("bRegler").value = b; $("cRegler").value = c;
+  $("term").innerHTML = termHTML(a, b, c);
+  $("asyText").innerHTML = $("asyCheck").checked ? `senkrecht: x = ${zahl(-b)}<br>waagerecht: y = ${zahl(c)}` : "";
+  if (api){ api.setValue("a", a); api.setValue("b", b); api.setValue("c", c); }
+}
+function ladeMission(i){
+  nr = i;
+  const m = MISSIONEN[nr];
+  api.setValue("bF", m.bF); api.setValue("cF", m.cF);
+  $("missionNr").textContent = nr + 1;
+  $("missionAnz").textContent = MISSIONEN.length;
+  $("weiterKnopf").classList.add("versteckt");
+  $("losKnopf").classList.remove("versteckt");
+  b = 0; c = 0; zeigeWerte();
+  schlittenZumStart();
+  meldung("");
+}
+
+/* ============================================================
+   Flug
+   ============================================================ */
+function stoppeFlug(){
+  if (animId) cancelAnimationFrame(animId);
+  animId = null; fliegt = false;
+  $("losKnopf").disabled = false;
+}
+function wackeln(){
+  const m = MISSIONEN[nr]; let t0 = null;
+  function schritt(t){
+    if (t0 === null) t0 = t;
+    const d = t - t0;
+    if (d > 450){ setzeSchlitten(START_X, m.cF, 1, 0); return; }
+    setzeSchlitten(START_X + 0.25*Math.sin(d/25), m.cF, 1, 0);
+    requestAnimationFrame(schritt);
+  }
+  requestAnimationFrame(schritt);
+}
+function losfliegen(){
+  if (fliegt) return;
+  const m = MISSIONEN[nr];
+  meldung("");
+  // Die Hyperbel muss dort beginnen, wo der Schlitten auf seiner Reisehöhe fliegt.
+  if (START_X + b > 0 || Math.abs(f(START_X) - m.cF) > 0.3){
+    wackeln();
+    meldung("Der Schlitten kommt gar nicht auf deine Hyperbel! Schau dir die <b>Reisehöhe</b> genau an.", "schlecht");
+    return;
+  }
+  fliegt = true; $("losKnopf").disabled = true;
+  let s = START_X, tAlt = null;
+  const grenze = -b;                        // senkrechte Asymptote
+  function schritt(t){
+    if (tAlt === null) tAlt = t;
+    const dt = Math.min(0.05, (t - tAlt)/1000); tAlt = t;
+    const steig = fs(s);
+    let ds = TEMPO*dt/Math.sqrt(1 + steig*steig);
+    s = Math.min(s + ds, grenze - 1e-6);
+    const y = f(s);
+    const l = Math.hypot(1, fs(s));
+    setzeSchlitten(s, y, 1/l, fs(s)/l);
+    const imSchornstein = y < SCHORNSTEIN_Y && Math.abs(s - (-m.bF)) < 0.235*KH;
+    if (imSchornstein && Math.abs(b - m.bF) < 0.01 && Math.abs(c - m.cF) < 0.01){
+      api.setVisible("Schlitten", false); landung(); return;
+    }
+    if (y < WELT.ymin - 2.5*K || s > WELT.xmax + 2*K){ landung(); return; }
+    animId = requestAnimationFrame(schritt);
+  }
+  animId = requestAnimationFrame(schritt);
+}
+function landung(){
+  stoppeFlug();
+  const m = MISSIONEN[nr];
+  const treffer = Math.abs(b - m.bF) < 0.01 && Math.abs(c - m.cF) < 0.01;
+  if (treffer){
+    meldung("<b>Ho, ho, ho! Volltreffer!</b> Das Geschenk ist im Schornstein.", "gut");
+    if (!geschafft.has(nr)){
+      geschafft.add(nr);
+      meineSterne++; $("meineSterne").textContent = meineSterne;
+      sternFuerKlasse();
+    }
+    $("losKnopf").classList.add("versteckt");
+    $("weiterKnopf").classList.remove("versteckt");
+    $("weiterKnopf").textContent = (nr < MISSIONEN.length - 1) ? "Nächstes Haus →" : "Level geschafft! Nochmal von vorne";
+  } else {
+    const links = -b < -m.bF;
+    meldung(`Daneben! Der Schlitten ist <b>${links ? "links" : "rechts"}</b> vom Schornstein nach unten gesaust. Wo muss die senkrechte Asymptote liegen?`, "schlecht");
+  }
+}
+
+/* ============================================================
+   Klassenziel (nur ein Zähler auf dem eigenen Server, keine Namen)
+   ============================================================ */
+function sternFuerKlasse(){
+  fetch("sterne.php", {method:"POST", headers:{"Content-Type":"application/x-www-form-urlencoded"}, body:"aktion=plus", cache:"no-store"})
+    .then(r => r.ok ? r.json() : null).then(zeigeKlasse).catch(() => {});
+}
+function zeigeKlasse(d){
+  if (!d || typeof d.sterne !== "number") return;
+  const el = $("klasseAnzeige");
+  el.textContent = `Klasse: ${d.sterne} / ${d.ziel}`;
+  el.classList.remove("versteckt");
+}
+fetch("sterne.php", {cache:"no-store"}).then(r => r.ok ? r.json() : null).then(zeigeKlasse).catch(() => {});
+
+/* ============================================================
+   Bedienelemente
+   ============================================================ */
+$("bRegler").addEventListener("input", e => { b = +e.target.value; zeigeWerte(); });
+$("cRegler").addEventListener("input", e => { c = +e.target.value; zeigeWerte(); });
+document.querySelectorAll(".knopfklein").forEach(k => k.addEventListener("click", () => {
+  const ziel = k.dataset.ziel, schritt = +k.dataset.schritt;
+  const r = $(ziel + "Regler");
+  const v = Math.max(+r.min, Math.min(+r.max, (ziel === "b" ? b : c) + schritt));
+  if (ziel === "b") b = v; else c = v;
+  zeigeWerte();
+}));
+$("asyCheck").addEventListener("change", e => { if (api) api.setValue("asyZeigen", e.target.checked ? 1 : 0); zeigeWerte(); });
+$("losKnopf").addEventListener("click", losfliegen);
+$("startKnopf").addEventListener("click", () => { schlittenZumStart(); meldung(""); });
+$("resetKnopf").addEventListener("click", () => { a = 1; b = 0; c = 0; zeigeWerte(); schlittenZumStart(); meldung(""); });
+$("weiterKnopf").addEventListener("click", () => ladeMission((nr + 1) % MISSIONEN.length));
+
+/* ============================================================
+   GeoGebra einbetten (lokale Kopie, keine Verbindung zu geogebra.org)
+   ============================================================ */
+function groesse(){
+  const bu = $("buehne");
+  const schmal = window.matchMedia("(max-width: 900px)").matches;
+  const bw = bu.clientWidth, bh = schmal ? Math.round(window.innerHeight*0.55) : bu.clientHeight;
+  const ratio = (WELT.xmax - WELT.xmin) / (WELT.ymax - WELT.ymin);
+  let w = bw, h = Math.round(bw / ratio);
+  if (h > bh){ h = bh; w = Math.round(bh * ratio); }
+  return {w: Math.max(320, w), h: Math.max(240, h)};
+}
+function ausschnitt(){
+  api.setCoordSystem(WELT.xmin, WELT.xmax, WELT.ymin, WELT.ymax);
+}
+let start = groesse();
+$("ggbRahmen").style.width = start.w + "px";
+$("ggbRahmen").style.height = start.h + "px";
+
+const params = {
+  appName: "classic",
+  width: start.w, height: start.h,
+  filename: "hyperbelfangen.ggb",
+  perspective: "G",
+  language: "de",
+  showToolBar: false, showAlgebraInput: false, showMenuBar: false,
+  showResetIcon: false, showZoomButtons: false, showFullscreenButton: false,
+  enableRightClick: false, enableShiftDragZoom: false, enableLabelDrags: false,
+  enableUndoRedo: false, preventFocus: true, borderColor: "#FFFFFF",
+  appletOnLoad: function(g){
+    api = g;
+    $("laden").remove();
+    api.setValue("k", K); api.setValue("kH", KH); api.setValue("boden", WELT.ymin);
+    ausschnitt();
+    zeigeWerte();
+    ladeMission(0);
+  }
+};
+const applet = new GGBApplet(params, true);
+applet.setHTML5Codebase("GeoGebra/HTML5/5.0/web3d/");
+window.addEventListener("load", () => applet.inject("ggb"));
+
+let resizeTimer = null;
+window.addEventListener("resize", () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => {
+    if (!api) return;
+    const g = groesse();
+    $("ggbRahmen").style.width = g.w + "px"; $("ggbRahmen").style.height = g.h + "px";
+    api.setSize(g.w, g.h); ausschnitt();
+  }, 150);
+});
+</script>
+</body>
+</html>
