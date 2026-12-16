@@ -22,6 +22,7 @@
   .levels{display:flex;gap:6px}
   .levels button{font:inherit;font-weight:700;font-size:15px;border-radius:999px;border:2px solid rgba(255,255,255,.55);
                  background:transparent;color:#fff;padding:3px 11px;cursor:pointer;min-width:38px}
+  .levels button:active{background:rgba(255,255,255,.25)}
   .levels button.aktiv{background:#fff;color:var(--navy);border-color:#fff}
   .levels button.fertig::after{content:" ✓"}
   .spacer{flex:1}
@@ -38,6 +39,9 @@
   .karte h2 small{font-weight:400;color:var(--grau);font-size:14px}
   .auftrag{font-size:15.5px;line-height:1.33;margin:0}
   .sternInfo{margin-top:6px;font-size:16px;color:var(--gold);font-weight:700}
+  .fortschritt{margin-top:6px;font-size:15px;color:var(--grau);display:flex;align-items:center;gap:6px}
+  .fortschritt .punkt{width:14px;height:14px;border-radius:50%;border:2px solid var(--gruen);display:inline-block}
+  .fortschritt .punkt.voll{background:var(--gruen)}
   .term{font-size:23px;display:flex;align-items:center;justify-content:center;gap:6px;color:#2F5597;font-weight:700;min-height:58px}
   .bruch{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:21px}
   .bruch .z{padding:0 6px}
@@ -103,6 +107,7 @@
       <h2 id="levelTitel"></h2>
       <p class="auftrag" id="auftrag"></p>
       <div class="sternInfo versteckt" id="sternInfo"></div>
+      <div class="fortschritt" id="fortschritt"></div>
     </div>
 
     <div class="karte" id="steuerung">
@@ -156,6 +161,8 @@
       </div>
     </div>
 
+    <div id="meldung" aria-live="polite"></div>
+
     <div class="karte">
       <button class="knopf los" id="losKnopf">Losfliegen!</button>
       <button class="knopf weiter versteckt" id="weiterKnopf">Nächstes Haus →</button>
@@ -166,7 +173,6 @@
       </div>
     </div>
 
-    <div id="meldung" aria-live="polite"></div>
   </aside>
 </main>
 
@@ -185,9 +191,9 @@ const OEFFNUNG      = 0.235*KH;                          // halbe Breite der Sch
 const MAX_ABSTAND   = 0.35;  // so weit darf die Kurve in Höhe der Öffnung höchstens neben der Asymptote liegen
 
 const LEVELS = [
-  { name:"Schornstein", stern:false, modus:"regler", params:["b","c"], live:true,  aufstieg:1,
+  { name:"Schornstein", stern:false, modus:"regler", params:["b","c"], live:true,  aufstieg:2,
     text:"Der Weihnachtsmann fliegt auf seiner Reisehöhe. Stelle b und c so ein, dass seine Hyperbel genau in den Schornstein führt." },
-  { name:"Schornstein", stern:false, modus:"feld",   params:["b","c"], live:false, aufstieg:1,
+  { name:"Schornstein", stern:false, modus:"feld",   params:["b","c"], live:false, aufstieg:2,
     text:"Jetzt ohne Probieren: Lies Reisehöhe und Schornstein ab und tippe b und c ein. Die Flugbahn siehst du erst beim Losfliegen." },
   { name:"Stern",       stern:true,  modus:"regler", params:["a","b","c"], live:true, aufstieg:2,
     text:"Im Schornstein wird der Schlitten gebeamt und kommt auf dem anderen Ast wieder herunter. Dort soll er den Stern einsammeln. Stelle a, b und c ein." },
@@ -306,9 +312,19 @@ function baueLevelLeiste(){
     k.textContent = "Level " + (i+1);
     if (i === L) k.classList.add("aktiv");
     if (treffer[i] >= lv.aufstieg) k.classList.add("fertig");
-    k.addEventListener("click", () => { if (!fliegt) ladeLevel(i); });
+    k.addEventListener("click", () => { stoppeFlug(); ladeLevel(i); });
     leiste.appendChild(k);
   });
+}
+function zeigeFortschritt(){
+  const lv = LEVELS[L], el = $("fortschritt");
+  if (!isFinite(lv.aufstieg)){ el.textContent = `Treffer in diesem Level: ${treffer[L]}`; return; }
+  const n = Math.min(treffer[L], lv.aufstieg);
+  let html = "";
+  for (let k = 0; k < lv.aufstieg; k++) html += `<span class="punkt${k < n ? " voll" : ""}"></span>`;
+  const rest = lv.aufstieg - treffer[L];
+  html += rest > 0 ? `<span>Noch ${rest} ${rest === 1 ? "Treffer" : "Treffer"} bis Level ${L+2}</span>` : `<span>Level ${L+2} ist freigeschaltet!</span>`;
+  el.innerHTML = html;
 }
 function ladeLevel(i){
   L = i; merken();
@@ -316,6 +332,7 @@ function ladeLevel(i){
   baueLevelLeiste();
   $("levelTitel").innerHTML = `Level ${L+1} · ${lv.name}`;
   $("auftrag").textContent = lv.text;
+  zeigeFortschritt();
   $("reglerBox").classList.toggle("versteckt", lv.modus !== "regler");
   $("feldBox").classList.toggle("versteckt", lv.modus !== "feld");
   $("termBox").classList.toggle("versteckt", lv.modus !== "term");
@@ -545,13 +562,14 @@ function ergebnis(r){
   const lv = LEVELS[L];
   if (r.art === "treffer"){
     meineSterne++; $("meineSterne").textContent = meineSterne;
-    treffer[L]++; merken(); baueLevelLeiste();
+    treffer[L]++; merken(); baueLevelLeiste(); zeigeFortschritt();
     sternFuerKlasse();
     const text = lv.stern ? "<b>Ho, ho, ho! Geschenk abgegeben und Stern eingesammelt!</b>"
                           : "<b>Ho, ho, ho! Volltreffer!</b> Das Geschenk ist im Schornstein.";
     meldung(text + (zaehlerDa ? "" : "<br>Hand hoch: Euer Stern kommt vorne aufs Klassenziel!"), "gut");
     $("losKnopf").classList.add("versteckt");
     const aufsteigen = treffer[L] >= lv.aufstieg && L < LEVELS.length - 1;
+    if (aufsteigen) meldung(text + `<br><b>Zwei Treffer – Level ${L+2} ist freigeschaltet!</b>` + (zaehlerDa ? "" : "<br>Hand hoch: Euer Stern kommt vorne aufs Klassenziel!"), "gut");
     $("weiterKnopf").textContent = aufsteigen ? `Weiter zu Level ${L+2} →` : "Nächstes Haus →";
     $("weiterKnopf").dataset.aufsteigen = aufsteigen ? "1" : "";
     $("weiterKnopf").classList.remove("versteckt");
