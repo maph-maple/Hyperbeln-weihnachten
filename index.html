@@ -17,38 +17,54 @@
   body{font-family:Calibri, Carlito, "Segoe UI", -apple-system, system-ui, sans-serif;color:var(--text);
        background:var(--hell);-webkit-user-select:none;user-select:none;touch-action:manipulation;
        display:flex;flex-direction:column}
-  header{background:var(--navy);color:#fff;display:flex;align-items:center;gap:16px;padding:8px 16px;flex:0 0 auto}
-  header h1{font-size:22px;margin:0;font-weight:700;letter-spacing:.2px}
-  .badge{background:#fff;color:var(--navy);border-radius:999px;padding:3px 12px;font-weight:700;font-size:15px}
+  header{background:var(--navy);color:#fff;display:flex;align-items:center;gap:14px;padding:7px 14px;flex:0 0 auto;flex-wrap:wrap}
+  header h1{font-size:21px;margin:0;font-weight:700}
+  .levels{display:flex;gap:6px}
+  .levels button{font:inherit;font-weight:700;font-size:15px;border-radius:999px;border:2px solid rgba(255,255,255,.55);
+                 background:transparent;color:#fff;padding:3px 11px;cursor:pointer;min-width:38px}
+  .levels button.aktiv{background:#fff;color:var(--navy);border-color:#fff}
+  .levels button.fertig::after{content:" ✓"}
   .spacer{flex:1}
   .sterne{display:flex;align-items:center;gap:6px;font-weight:700;font-size:18px}
   .sterne img{height:24px}
-  .klasse{font-size:14px;opacity:.9;font-weight:400}
+  .klasse{font-size:14px;opacity:.9}
   main{flex:1;display:flex;gap:14px;padding:12px;min-height:0}
   #buehne{flex:1;display:flex;align-items:center;justify-content:center;min-width:0;min-height:0}
   #ggbRahmen{background:#fff;border-radius:12px;box-shadow:0 2px 10px rgba(31,56,100,.15);overflow:hidden;position:relative}
   #laden{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--grau);font-size:18px}
-  aside{width:290px;flex:0 0 290px;display:flex;flex-direction:column;gap:10px;overflow:auto}
-  .karte{background:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 2px 10px rgba(31,56,100,.10)}
-  .karte h2{margin:0 0 6px;font-size:17px;color:var(--navy)}
-  .auftrag{font-size:16px;line-height:1.35;margin:0}
-  .term{font-size:24px;display:flex;align-items:center;justify-content:center;gap:6px;padding:2px 0 0;color:#2F5597;font-weight:700;min-height:58px}
+  aside{width:300px;flex:0 0 300px;display:flex;flex-direction:column;gap:10px;overflow:auto}
+  .karte{background:#fff;border-radius:12px;padding:11px 14px;box-shadow:0 2px 10px rgba(31,56,100,.10)}
+  .karte h2{margin:0 0 4px;font-size:17px;color:var(--navy)}
+  .karte h2 small{font-weight:400;color:var(--grau);font-size:14px}
+  .auftrag{font-size:15.5px;line-height:1.33;margin:0}
+  .sternInfo{margin-top:6px;font-size:16px;color:var(--gold);font-weight:700}
+  .term{font-size:23px;display:flex;align-items:center;justify-content:center;gap:6px;color:#2F5597;font-weight:700;min-height:58px}
   .bruch{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:21px}
   .bruch .z{padding:0 6px}
   .bruch .n{border-top:2px solid currentColor;padding:0 6px}
-  .regler{margin:6px 0 10px}
-  .regler .kopf{display:flex;justify-content:space-between;align-items:baseline;font-size:18px;margin-bottom:4px}
+  .regler{margin:4px 0 8px}
+  .regler .kopf{display:flex;justify-content:space-between;align-items:baseline;font-size:18px;margin-bottom:3px}
   .regler .kopf b{font-size:20px;color:var(--navy)}
   .reihe{display:flex;align-items:center;gap:8px}
-  .knopfklein{width:40px;height:40px;border-radius:10px;border:2px solid var(--navy);background:#fff;color:var(--navy);font-size:24px;font-weight:700;line-height:1;cursor:pointer}
+  .knopfklein{width:40px;height:40px;border-radius:10px;border:2px solid var(--navy);background:#fff;color:var(--navy);font-size:22px;font-weight:700;line-height:1;cursor:pointer;font-family:inherit;flex:0 0 auto}
   .knopfklein:active{background:var(--hellblau)}
   input[type=range]{flex:1;-webkit-appearance:none;appearance:none;height:8px;border-radius:4px;background:var(--hellblau);outline:none}
   input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--navy);border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35)}
   input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--navy);border:3px solid #fff}
+  .feld{display:flex;align-items:center;gap:8px;margin:6px 0}
+  .feld label{font-size:20px;font-weight:700;color:var(--navy);width:34px}
+  .feld input{flex:1;min-width:0;font:inherit;font-size:22px;padding:6px 10px;border:2px solid #B4C7E7;border-radius:10px;text-align:center;-webkit-user-select:text;user-select:text}
+  .feld input.falsch{border-color:var(--orange);background:#FBE5D6}
+  .termfeld{display:flex;align-items:center;gap:6px;font-size:20px;font-weight:700;color:var(--navy)}
+  .termfeld input{flex:1;min-width:0;font:inherit;font-size:21px;font-weight:400;padding:6px 8px;border:2px solid #B4C7E7;border-radius:10px;-webkit-user-select:text;user-select:text}
+  .tasten{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .tasten button{flex:1 0 38px;height:38px;border-radius:9px;border:2px solid #B4C7E7;background:#fff;color:var(--navy);font:inherit;font-size:19px;font-weight:700;cursor:pointer}
+  .vorschau{font-size:14.5px;color:var(--grau);margin-top:8px;text-align:center}
+  .vorschau .term{min-height:50px}
   label.check{display:flex;align-items:center;gap:8px;font-size:16px;margin-top:2px}
   label.check input{width:22px;height:22px;accent-color:var(--orange)}
-  .asy{font-size:16px;color:var(--orange);margin:6px 0 0 30px;line-height:1.4}
-  .knopf{display:block;width:100%;border:0;border-radius:12px;padding:12px;font-size:20px;font-weight:700;font-family:inherit;cursor:pointer}
+  .asy{font-size:15.5px;color:var(--orange);margin:4px 0 0 30px;line-height:1.4}
+  .knopf{display:block;width:100%;border:0;border-radius:12px;padding:11px;font-size:20px;font-weight:700;font-family:inherit;cursor:pointer}
   .knopf+.knopf,.knopf+.zwei{margin-top:8px}
   .zwei{display:flex;gap:8px}
   .zwei .knopf{margin:0;font-size:15px;padding:8px 6px;line-height:1.15}
@@ -56,15 +72,16 @@
   .los:disabled{opacity:.5}
   .neben{background:#fff;color:var(--navy);border:2px solid var(--navy);font-size:17px;padding:9px}
   .weiter{background:var(--gruen);color:#fff}
-  #meldung{font-size:17px;line-height:1.35;min-height:24px;border-radius:10px;padding:0}
+  #meldung{font-size:16.5px;line-height:1.35;border-radius:10px}
   #meldung.gut{background:#E2EFDA;border-left:6px solid var(--gruen);padding:10px 12px}
   #meldung.schlecht{background:#FBE5D6;border-left:6px solid var(--orange);padding:10px 12px}
+  #meldung.info{background:var(--hellblau);border-left:6px solid var(--navy);padding:10px 12px}
   .versteckt{display:none!important}
   @media (max-width: 900px){
     main{flex-direction:column;overflow:auto}
     #buehne{flex:0 0 auto}
     aside{width:auto;flex:0 0 auto;flex-direction:row;flex-wrap:wrap}
-    aside .karte{flex:1 1 260px}
+    aside .karte, aside #meldung{flex:1 1 260px}
   }
 </style>
 <script src="GeoGebra/deployggb.js"></script>
@@ -72,7 +89,7 @@
 <body>
 <header>
   <h1>Hyperbel-Fangen</h1>
-  <span class="badge" id="levelBadge">Level 1 · Schornstein</span>
+  <div class="levels" id="levelLeiste"></div>
   <span class="spacer"></span>
   <span class="sterne" title="Deine Sterne"><img src="bilder/stern.png" alt=""><span id="meineSterne">0</span></span>
   <span class="klasse versteckt" id="klasseAnzeige"></span>
@@ -83,35 +100,66 @@
 
   <aside>
     <div class="karte">
-      <h2>Mission <span id="missionNr">1</span> von <span id="missionAnz">5</span></h2>
-      <p class="auftrag">Der Weihnachtsmann fliegt auf seiner Reisehöhe. Stelle b und c so ein, dass seine Hyperbel genau in den Schornstein führt.</p>
+      <h2 id="levelTitel"></h2>
+      <p class="auftrag" id="auftrag"></p>
+      <div class="sternInfo versteckt" id="sternInfo"></div>
     </div>
 
-    <div class="karte">
+    <div class="karte" id="steuerung">
       <div class="term" id="term"></div>
-      <div class="regler">
-        <div class="kopf"><span>b</span><b id="bWert">0</b></div>
-        <div class="reihe">
-          <button class="knopfklein" data-ziel="b" data-schritt="-0.5" aria-label="b verkleinern">−</button>
-          <input type="range" id="bRegler" min="-10" max="10" step="0.5" value="0">
-          <button class="knopfklein" data-ziel="b" data-schritt="0.5" aria-label="b vergrößern">+</button>
+
+      <!-- Schieberegler (Level 1 und 3) -->
+      <div id="reglerBox">
+        <div class="regler" id="reglerA">
+          <div class="kopf"><span>a</span><b id="aWert">1</b></div>
+          <div class="reihe">
+            <button class="knopfklein" data-ziel="a" data-schritt="-1" aria-label="a verkleinern">−</button>
+            <input type="range" id="aRegler" min="1" max="6" step="1" value="1">
+            <button class="knopfklein" data-ziel="a" data-schritt="1" aria-label="a vergrößern">+</button>
+          </div>
         </div>
-      </div>
-      <div class="regler">
-        <div class="kopf"><span>c</span><b id="cWert">0</b></div>
-        <div class="reihe">
-          <button class="knopfklein" data-ziel="c" data-schritt="-0.5" aria-label="c verkleinern">−</button>
-          <input type="range" id="cRegler" min="-8" max="6" step="0.5" value="0">
-          <button class="knopfklein" data-ziel="c" data-schritt="0.5" aria-label="c vergrößern">+</button>
+        <div class="regler">
+          <div class="kopf"><span>b</span><b id="bWert">0</b></div>
+          <div class="reihe">
+            <button class="knopfklein" data-ziel="b" data-schritt="-0.5" aria-label="b verkleinern">−</button>
+            <input type="range" id="bRegler" min="-10" max="10" step="0.5" value="0">
+            <button class="knopfklein" data-ziel="b" data-schritt="0.5" aria-label="b vergrößern">+</button>
+          </div>
         </div>
+        <div class="regler">
+          <div class="kopf"><span>c</span><b id="cWert">0</b></div>
+          <div class="reihe">
+            <button class="knopfklein" data-ziel="c" data-schritt="-0.5" aria-label="c verkleinern">−</button>
+            <input type="range" id="cRegler" min="-8" max="7" step="0.5" value="0">
+            <button class="knopfklein" data-ziel="c" data-schritt="0.5" aria-label="c vergrößern">+</button>
+          </div>
+        </div>
+        <label class="check"><input type="checkbox" id="asyCheck" checked> Asymptoten zeigen</label>
+        <div class="asy" id="asyText"></div>
       </div>
-      <label class="check"><input type="checkbox" id="asyCheck" checked> Asymptoten zeigen</label>
-      <div class="asy" id="asyText"></div>
+
+      <!-- Eingabefelder (Level 2 und 4) -->
+      <div id="feldBox">
+        <div class="feld" id="feldA"><label for="aFeld">a =</label><input id="aFeld" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false"><button class="knopfklein vz" data-feld="aFeld" aria-label="Vorzeichen wechseln">±</button></div>
+        <div class="feld"><label for="bFeld">b =</label><input id="bFeld" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false"><button class="knopfklein vz" data-feld="bFeld" aria-label="Vorzeichen wechseln">±</button></div>
+        <div class="feld"><label for="cFeld">c =</label><input id="cFeld" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false"><button class="knopfklein vz" data-feld="cFeld" aria-label="Vorzeichen wechseln">±</button></div>
+      </div>
+
+      <!-- ganzer Funktionsterm (Level 5) -->
+      <div id="termBox">
+        <div class="termfeld"><span>f(x) =</span><input id="termFeld" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="z. B. 2/(x+1)+3"></div>
+        <div class="tasten" id="tasten">
+          <button data-t="x">x</button><button data-t="/">/</button><button data-t="(">(</button><button data-t=")">)</button>
+          <button data-t="+">+</button><button data-t="-">−</button><button data-t=",">,</button><button data-t="⌫" aria-label="löschen">⌫</button>
+        </div>
+        <div class="vorschau" id="vorschau"></div>
+      </div>
     </div>
 
     <div class="karte">
       <button class="knopf los" id="losKnopf">Losfliegen!</button>
       <button class="knopf weiter versteckt" id="weiterKnopf">Nächstes Haus →</button>
+      <button class="knopf neben versteckt" id="nochmalKnopf">Noch ein Haus in diesem Level</button>
       <div class="zwei">
         <button class="knopf neben" id="startKnopf">Zurück zum Start</button>
         <button class="knopf neben" id="resetKnopf">Hyperbel zurücksetzen</button>
@@ -125,166 +173,413 @@
 <script>
 "use strict";
 /* ============================================================
-   Einstellungen
+   EINSTELLUNGEN
    ============================================================ */
-const WELT   = {xmin:-12, xmax:12, ymin:-11, ymax:7};   // fester Ausschnitt (4:3), Boden = ymin
-const K      = 2;        // Größe des Schlittens
-const KH     = 1.8;      // Größe des Hauses
-const START_X = WELT.xmin + 0.94*K + 0.5;               // Schlitten ganz links mit etwas Abstand
-const TEMPO  = 7;
-const SCHORNSTEIN_Y = WELT.ymin + 3.13*KH;              // Oberkante der Schornsteinöffnung        // Einheiten pro Sekunde entlang der Kurve
+const WELT    = {xmin:-12, xmax:12, ymin:-11, ymax:7};   // fester Ausschnitt (4:3), Boden = ymin
+const K       = 2;      // Größe des Schlittens (und des Sterns)
+const KH      = 1.8;    // Größe des Hauses
+const START_X = WELT.xmin + 0.94*K + 0.5;                 // Schlitten ganz links mit etwas Abstand
+const TEMPO   = 7;      // Einheiten pro Sekunde entlang der Kurve
+const SCHORNSTEIN_Y = WELT.ymin + 3.13*KH;               // Oberkante der Schornsteinöffnung
+const OEFFNUNG      = 0.235*KH;                          // halbe Breite der Schornsteinöffnung
+const MAX_ABSTAND   = 0.35;  // so weit darf die Kurve in Höhe der Öffnung höchstens neben der Asymptote liegen
 
-// Level 1: feste Missionen (noch ohne Zufall). bF = Verschiebung in x, cF = Reisehöhe
-const MISSIONEN = [
-  {bF:-2,   cF: 3  },
-  {bF:-5.5, cF: 1.5},
-  {bF: 1,   cF: 4.5},
-  {bF:-7.5, cF:-1  },
-  {bF:-0.5, cF: 2.5}
+const LEVELS = [
+  { name:"Schornstein", stern:false, modus:"regler", params:["b","c"], live:true,  aufstieg:1,
+    text:"Der Weihnachtsmann fliegt auf seiner Reisehöhe. Stelle b und c so ein, dass seine Hyperbel genau in den Schornstein führt." },
+  { name:"Schornstein", stern:false, modus:"feld",   params:["b","c"], live:false, aufstieg:1,
+    text:"Jetzt ohne Probieren: Lies Reisehöhe und Schornstein ab und tippe b und c ein. Die Flugbahn siehst du erst beim Losfliegen." },
+  { name:"Stern",       stern:true,  modus:"regler", params:["a","b","c"], live:true, aufstieg:2,
+    text:"Im Schornstein wird der Schlitten gebeamt und kommt auf dem anderen Ast wieder herunter. Dort soll er den Stern einsammeln. Stelle a, b und c ein." },
+  { name:"Stern",       stern:true,  modus:"feld",   params:["a","b","c"], live:false, aufstieg:2,
+    text:"Ohne Probieren: Bestimme b und c aus Schornstein und Reisehöhe. Berechne dann a mit dem Stern und tippe alles ein." },
+  { name:"Flugbahn vom letzten Jahr", stern:true, modus:"term", params:[], live:false, aufstieg:Infinity,
+    text:"Rudolph hat die Flugbahn vom letzten Jahr aufgezeichnet (grau gestrichelt). Tippe den Funktionsterm ein, damit der Weihnachtsmann genau so fliegt." }
 ];
 
 /* ============================================================
-   Zustand
+   ZUSTAND
    ============================================================ */
 let api = null;
-let nr = 0;                       // aktuelle Mission
-let a = 1, b = 0, c = 0;
-let fliegt = false, animId = null;
-let geschafft = new Set();
+let L = 0;                                 // Index des aktuellen Levels
+let auf = null;                            // aktuelle Aufgabe {a,b,c,xS,yS}
+let a = 1, b = 0, c = 0;                   // Werte der Schülerinnen
+let gueltig = true;                        // Eingabe lesbar?
+let fliegt = false, animId = null, flugNr = 0;
+let treffer = [0,0,0,0,0];
 let meineSterne = 0;
+let zaehlerDa = false;
 const $ = id => document.getElementById(id);
 
+try {   // nur für diese Sitzung (wird beim Schließen des Tabs gelöscht)
+  const d = JSON.parse(sessionStorage.getItem("hyperbelfangen") || "null");
+  if (d){ treffer = d.treffer || treffer; meineSterne = d.sterne || 0; L = d.level || 0; }
+} catch(e){}
+function merken(){ try { sessionStorage.setItem("hyperbelfangen", JSON.stringify({treffer, sterne:meineSterne, level:L})); } catch(e){} }
+
 /* ============================================================
-   Hilfsfunktionen
+   HILFSFUNKTIONEN
    ============================================================ */
+const runde = v => Math.round(v*1000)/1000;
 const zahl = v => { const r = Math.round(v*100)/100; return (r < 0 ? "−" : "") + String(Math.abs(r)).replace(".", ","); };
+const zufall = arr => arr[Math.floor(Math.random()*arr.length)];
+const halbe = (min, max) => { const w = []; for (let v = Math.ceil(min*2)/2; v <= max + 1e-9; v += 0.5) w.push(runde(v)); return w; };
 function termHTML(a, b, c){
+  if ([a,b,c].some(v => v === null || !isFinite(v))) return `<span>f(x) = ?</span>`;
   let nenner = "x";
   if (b > 0) nenner += " + " + zahl(b);
   if (b < 0) nenner += " − " + zahl(-b);
   let rest = "";
   if (c > 0) rest = "+ " + zahl(c);
   if (c < 0) rest = "− " + zahl(-c);
-  return `<span>f(x) =</span><span class="bruch"><span class="z">${zahl(a)}</span><span class="n">${nenner}</span></span><span>${rest}</span>`;
+  const vz = a < 0 ? "<span>−</span>" : "";
+  return `<span>f(x) =</span>${vz}<span class="bruch"><span class="z">${zahl(Math.abs(a))}</span><span class="n">${nenner}</span></span><span>${rest}</span>`;
 }
 const f  = x => a/(x+b) + c;
 const fs = x => -a/((x+b)*(x+b));
-function meldung(text, art){
-  const m = $("meldung"); m.innerHTML = text; m.className = art || "";
+function meldung(text, art){ const m = $("meldung"); m.innerHTML = text; m.className = art || ""; }
+const gleich = (u, v) => Math.abs(u - v) < 0.01;
+
+/* ============================================================
+   ZUFALLSAUFGABEN
+   Der Schornstein steht auf der senkrechten Asymptote. Damit die Kurve wirklich
+   durch die Öffnung geht, muss die Reisehöhe hoch genug über dem Schornstein liegen:
+   Abstand = a / (c − Schornsteinhöhe)  ≤  MAX_ABSTAND
+   ============================================================ */
+const STERN_PAARE = {1:[1,2], 2:[1,2,4], 3:[1,2,3]};   // a → mögliche Abstände des Sterns von der Asymptote
+function neueAufgabe(){
+  const lv = LEVELS[L];
+  for (let versuch = 0; versuch < 500; versuch++){
+    const aF = lv.stern ? zufall([1,1,2,2,3]) : 1;
+    const x0 = zufall(halbe(-3, lv.stern ? 7 : 8));            // Schornstein / senkrechte Asymptote
+    const cMin = SCHORNSTEIN_Y + aF/MAX_ABSTAND;
+    let cMax = 5;                                              // Schlitten muss oben ins Bild passen
+    let dx = 0;
+    if (lv.stern){
+      dx = zufall(STERN_PAARE[aF]);
+      if (x0 + dx > WELT.xmax - 1.5) continue;
+      cMax = Math.min(cMax, WELT.ymax - 0.9 - aF/dx);          // Stern muss ins Bild passen
+    }
+    const cs = halbe(cMin, cMax);
+    if (!cs.length) continue;
+    const cF = zufall(cs);
+    const neu = {a:aF, b:runde(-x0), c:cF, xS: lv.stern ? runde(x0 + dx) : null, yS: lv.stern ? runde(cF + aF/dx) : null};
+    if (auf && neu.b === auf.b && neu.c === auf.c && neu.a === auf.a) continue;   // nicht zweimal dasselbe
+    return neu;
+  }
+  return {a:1, b:-2, c:3, xS: lv.stern ? 4 : null, yS: lv.stern ? 3.5 : null};
 }
 
 /* ============================================================
-   GeoGebra steuern
+   GEOGEBRA STEUERN
    ============================================================ */
-function setzeSchlitten(x, y, ux, uy){
-  api.setCoords("P", x, y);
-  api.setCoords("u", ux, uy);
-}
+function setzeSchlitten(x, y, ux, uy){ api.setCoords("P", x, y); api.setCoords("u", ux, uy); }
+const setBool = (name, wert) => api.setValue(name, wert ? 1 : 0);
 function schlittenZumStart(){
   stoppeFlug();
-  setzeSchlitten(START_X, MISSIONEN[nr].cF, 1, 0);
-  api.setVisible("Schlitten", true);
+  setBool("sternDrauf", false);
+  setBool("sternZeigen", LEVELS[L].stern);
+  setBool("schlittenDa", true);
+  setzeSchlitten(START_X, auf.c, 1, 0);
+}
+function graphSichtbar(ja){
+  setBool("graphZeigen", ja);
 }
 function zeigeWerte(){
-  $("bWert").textContent = zahl(b);
-  $("cWert").textContent = zahl(c);
-  $("bRegler").value = b; $("cRegler").value = c;
+  const lv = LEVELS[L];
   $("term").innerHTML = termHTML(a, b, c);
-  $("asyText").innerHTML = $("asyCheck").checked ? `senkrecht: x = ${zahl(-b)}<br>waagerecht: y = ${zahl(c)}` : "";
-  if (api){ api.setValue("a", a); api.setValue("b", b); api.setValue("c", c); }
+  if (lv.modus === "regler"){
+    $("aWert").textContent = zahl(a); $("bWert").textContent = zahl(b); $("cWert").textContent = zahl(c);
+    $("aRegler").value = a; $("bRegler").value = b; $("cRegler").value = c;
+    $("asyText").innerHTML = $("asyCheck").checked ? `senkrecht: x = ${zahl(-b)}<br>waagerecht: y = ${zahl(c)}` : "";
+  }
+  if (api && gueltig && [a,b,c].every(isFinite)){ api.setValue("a", a); api.setValue("b", b); api.setValue("c", c); }
 }
-function ladeMission(i){
-  nr = i;
-  const m = MISSIONEN[nr];
-  api.setValue("bF", m.bF); api.setValue("cF", m.cF);
-  $("missionNr").textContent = nr + 1;
-  $("missionAnz").textContent = MISSIONEN.length;
-  $("weiterKnopf").classList.add("versteckt");
-  $("losKnopf").classList.remove("versteckt");
-  b = 0; c = 0; zeigeWerte();
+
+/* ============================================================
+   LEVEL UND AUFGABE LADEN
+   ============================================================ */
+function baueLevelLeiste(){
+  const leiste = $("levelLeiste"); leiste.innerHTML = "";
+  LEVELS.forEach((lv, i) => {
+    const k = document.createElement("button");
+    k.textContent = "Level " + (i+1);
+    if (i === L) k.classList.add("aktiv");
+    if (treffer[i] >= lv.aufstieg) k.classList.add("fertig");
+    k.addEventListener("click", () => { if (!fliegt) ladeLevel(i); });
+    leiste.appendChild(k);
+  });
+}
+function ladeLevel(i){
+  L = i; merken();
+  const lv = LEVELS[L];
+  baueLevelLeiste();
+  $("levelTitel").innerHTML = `Level ${L+1} · ${lv.name}`;
+  $("auftrag").textContent = lv.text;
+  $("reglerBox").classList.toggle("versteckt", lv.modus !== "regler");
+  $("feldBox").classList.toggle("versteckt", lv.modus !== "feld");
+  $("termBox").classList.toggle("versteckt", lv.modus !== "term");
+  $("term").classList.toggle("versteckt", lv.modus === "term");
+  $("reglerA").classList.toggle("versteckt", !lv.params.includes("a"));
+  $("feldA").classList.toggle("versteckt", !lv.params.includes("a"));
+  neueRunde();
+}
+function neueRunde(){
+  const lv = LEVELS[L];
+  auf = neueAufgabe();
+  api.setValue("aF", auf.a); api.setValue("bF", auf.b); api.setValue("cF", auf.c);
+  if (lv.stern) api.setCoords("S", auf.xS, auf.yS);
+  setBool("zielZeigen", lv.modus === "term");
+  $("sternInfo").classList.toggle("versteckt", !lv.stern);
+  if (lv.stern) $("sternInfo").textContent = `Stern bei S(${zahl(auf.xS)}|${zahl(auf.yS)})`;
+  // Startwerte
+  a = 1; b = 0; c = 0; gueltig = true;
+  ["aFeld","bFeld","cFeld"].forEach(id => { $(id).value = ""; $(id).classList.remove("falsch"); });
+  if (lv.modus === "feld"){ gueltig = false; }
+  $("termFeld").value = ""; $("vorschau").innerHTML = "";
+  if (lv.modus === "term"){ gueltig = false; }
+  setBool("asyZeigen", lv.modus === "regler" ? $("asyCheck").checked : true);
+  graphSichtbar(lv.live);
+  zeigeWerte();
+  if (lv.modus === "feld") $("term").innerHTML = termHTML(null, null, null);
   schlittenZumStart();
+  $("weiterKnopf").classList.add("versteckt");
+  $("nochmalKnopf").classList.add("versteckt");
+  $("losKnopf").classList.remove("versteckt");
   meldung("");
 }
 
 /* ============================================================
-   Flug
+   EINGABEN LESEN
+   ============================================================ */
+function leseZahl(text){
+  const t = text.trim().replace(/−/g, "-").replace(",", ".").replace(/\s/g, "");
+  if (!/^[+-]?(\d+\.?\d*|\.\d+)$/.test(t)) return NaN;
+  return parseFloat(t);
+}
+function leseFelder(){
+  const lv = LEVELS[L];
+  const werte = {a:1, b:NaN, c:NaN};
+  gueltig = true;
+  for (const p of lv.params){
+    const feld = $(p + "Feld");
+    const v = leseZahl(feld.value);
+    const ok = isFinite(v) && !(p === "a" && v === 0);
+    feld.classList.toggle("falsch", feld.value.trim() !== "" && !ok);
+    if (!ok) gueltig = false;
+    werte[p] = v;
+  }
+  a = werte.a; b = werte.b; c = werte.c;
+  $("term").innerHTML = gueltig ? termHTML(a, b, c) : termHTML(null, null, null);
+  if (gueltig) zeigeWerte();
+}
+
+/* --- kleiner Term-Leser für Level 5 (ohne externe Bibliotheken) ---
+   erlaubt: Zahlen (auch mit Komma), x, + − * / : ^, Klammern, „2x“, „3(x+1)“ */
+function parseTerm(text){
+  const s = text.replace(/−/g, "-").replace(/[·×]/g, "*").replace(/:/g, "/").replace(/,/g, ".").replace(/\s+/g, "").toLowerCase();
+  if (!s || /[^0-9x+\-*/^().]/.test(s)) throw new Error("zeichen");
+  let i = 0;
+  const peek = () => s[i];
+  function ausdruck(){ let n = produkt(); while (peek() === "+" || peek() === "-"){ const op = s[i++]; const r = produkt(); const l = n; n = op === "+" ? (x => l(x) + r(x)) : (x => l(x) - r(x)); } return n; }
+  function produkt(){
+    let n = potenz();
+    while (true){
+      const ch = peek();
+      if (ch === "*" || ch === "/"){ i++; const r = potenz(); const l = n; n = ch === "*" ? (x => l(x) * r(x)) : (x => l(x) / r(x)); }
+      else if (ch === "x" || ch === "(" || (ch && /[0-9.]/.test(ch))){ const r = potenz(); const l = n; n = x => l(x) * r(x); }   // 2x, 3(x+1)
+      else break;
+    }
+    return n;
+  }
+  function potenz(){ const basis = vorzeichen(); if (peek() === "^"){ i++; const e = vorzeichen(); return x => Math.pow(basis(x), e(x)); } return basis; }
+  function vorzeichen(){ if (peek() === "-"){ i++; const n = vorzeichen(); return x => -n(x); } if (peek() === "+"){ i++; return vorzeichen(); } return einfach(); }
+  function einfach(){
+    const ch = peek();
+    if (ch === "("){ i++; const n = ausdruck(); if (peek() !== ")") throw new Error("klammer"); i++; return n; }
+    if (ch === "x"){ i++; return x => x; }
+    const m = /^(\d+\.?\d*|\.\d+)/.exec(s.slice(i));
+    if (m){ i += m[0].length; const v = parseFloat(m[0]); return () => v; }
+    throw new Error("syntax");
+  }
+  const fn = ausdruck();
+  if (i !== s.length) throw new Error("syntax");
+  return fn;
+}
+/* Prüft, ob der Term die Form a/(x+b)+c hat, und bestimmt a, b, c.
+   Aus (g − c)(x + b) = a folgt für jeden Punkt:  g·b − x·c − d = −g·x  mit d = a + c·b */
+function hyperbelAus(fn){
+  const xs = [-9.37, -6.11, -3.73, -1.29, 0.71, 2.53, 4.17, 6.59, 8.83, 10.61, -10.9, 11.7];
+  const pkt = xs.map(x => [x, fn(x)]).filter(([, y]) => isFinite(y) && Math.abs(y) < 1e6);
+  if (pkt.length < 6) return null;
+  const [p1, p2, p3] = [pkt[0], pkt[Math.floor(pkt.length/2)], pkt[pkt.length-1]];
+  const M = [p1, p2, p3].map(([x, g]) => [g, -x, -1, -g*x]);
+  // Gauß-Verfahren 3×3
+  for (let k = 0; k < 3; k++){
+    let piv = k; for (let r = k+1; r < 3; r++) if (Math.abs(M[r][k]) > Math.abs(M[piv][k])) piv = r;
+    [M[k], M[piv]] = [M[piv], M[k]];
+    if (Math.abs(M[k][k]) < 1e-12) return null;
+    for (let r = 0; r < 3; r++) if (r !== k){ const q = M[r][k]/M[k][k]; for (let s2 = k; s2 < 4; s2++) M[r][s2] -= q*M[k][s2]; }
+  }
+  const bb = M[0][3]/M[0][0], cc = M[1][3]/M[1][1], dd = M[2][3]/M[2][2];
+  const aa = dd - cc*bb;
+  if (!isFinite(aa) || Math.abs(aa) < 1e-9) return null;
+  const passt = pkt.every(([x, g]) => Math.abs(g - (aa/(x+bb) + cc)) < 1e-6*(1 + Math.abs(g)));
+  return passt ? {a: runde(aa), b: runde(bb), c: runde(cc)} : null;
+}
+function leseTerm(){
+  const text = $("termFeld").value;
+  gueltig = false;
+  if (!text.trim()){ $("vorschau").innerHTML = ""; return; }
+  let fn;
+  try { fn = parseTerm(text); }
+  catch(e){ $("vorschau").innerHTML = "Den Term kann ich noch nicht lesen. Fehlt eine Klammer?"; return; }
+  const h = hyperbelAus(fn);
+  if (!h){ $("vorschau").innerHTML = "Das ist keine Hyperbel der Form a/(x + b) + c."; return; }
+  a = h.a; b = h.b; c = h.c; gueltig = true;
+  $("vorschau").innerHTML = `So verstehe ich deinen Term:<div class="term">${termHTML(a, b, c)}</div>`;
+  zeigeWerte();
+}
+
+/* ============================================================
+   FLUG
    ============================================================ */
 function stoppeFlug(){
   if (animId) cancelAnimationFrame(animId);
-  animId = null; fliegt = false;
+  animId = null; fliegt = false; flugNr++;
   $("losKnopf").disabled = false;
 }
 function wackeln(){
-  const m = MISSIONEN[nr]; let t0 = null;
+  let t0 = null;
   function schritt(t){
     if (t0 === null) t0 = t;
     const d = t - t0;
-    if (d > 450){ setzeSchlitten(START_X, m.cF, 1, 0); return; }
-    setzeSchlitten(START_X + 0.25*Math.sin(d/25), m.cF, 1, 0);
+    if (d > 450){ setzeSchlitten(START_X, auf.c, 1, 0); return; }
+    setzeSchlitten(START_X + 0.25*Math.sin(d/25), auf.c, 1, 0);
     requestAnimationFrame(schritt);
   }
   requestAnimationFrame(schritt);
 }
 function losfliegen(){
   if (fliegt) return;
-  const m = MISSIONEN[nr];
+  const lv = LEVELS[L];
+  if (lv.modus === "feld") leseFelder();
+  if (lv.modus === "term") leseTerm();
+  if (!gueltig){
+    meldung(lv.modus === "term" ? "Tippe zuerst einen Funktionsterm ein." : "Trag zuerst alle Werte ein.", "info");
+    return;
+  }
+  schlittenZumStart();
+  graphSichtbar(true);
   meldung("");
-  // Die Hyperbel muss dort beginnen, wo der Schlitten auf seiner Reisehöhe fliegt.
-  if (START_X + b > 0 || Math.abs(f(START_X) - m.cF) > 0.3){
+  // Die waagerechte Asymptote muss die Reisehöhe sein
+  if (!gleich(c, auf.c)){
     wackeln();
     meldung("Der Schlitten kommt gar nicht auf deine Hyperbel! Schau dir die <b>Reisehöhe</b> genau an.", "schlecht");
     return;
   }
+  if (-b <= START_X + 1){
+    wackeln();
+    meldung("Die senkrechte Asymptote liegt ja links vom Schlitten! Wo steht der Schornstein?", "schlecht");
+    return;
+  }
   fliegt = true; $("losKnopf").disabled = true;
-  let s = START_X, tAlt = null;
-  const grenze = -b;                        // senkrechte Asymptote
+  const meinFlug = flugNr;
+  const x0 = -auf.b;                    // Schornstein
+  const okB = gleich(b, auf.b), okA = gleich(a, auf.a);
+  const korrektur = auf.c - f(START_X); // sanfter Übergang von der Reisehöhe auf die Kurve
+  let s = START_X, tAlt = null, ast = "links", unterSchornstein = false;
+  let sternGeholt = false, sternVorbei = false, sternUeber = false;
+
   function schritt(t){
+    if (meinFlug !== flugNr) return;
     if (tAlt === null) tAlt = t;
     const dt = Math.min(0.05, (t - tAlt)/1000); tAlt = t;
-    const steig = fs(s);
-    let ds = TEMPO*dt/Math.sqrt(1 + steig*steig);
-    s = Math.min(s + ds, grenze - 1e-6);
-    const y = f(s);
+    const st = fs(s);
+    const ds = TEMPO*dt/Math.sqrt(1 + st*st);
+    let y;
+    if (ast === "links"){
+      s = Math.min(s + ds, -b - 1e-6);
+      const glatt = Math.max(0, 1 - (s - START_X)/2);
+      y = f(s) + korrektur*glatt;
+      // Höhe der Schornsteinöffnung erreicht?
+      if (!unterSchornstein && y <= SCHORNSTEIN_Y){
+        unterSchornstein = true;
+        if (okB && Math.abs(s - x0) < OEFFNUNG){
+          setBool("schlittenDa", false);
+          if (!lv.stern){ return ergebnis({art:"treffer"}); }
+          // gebeamt: oben auf dem anderen Ast wieder auftauchen
+          setTimeout(() => {
+            if (meinFlug !== flugNr) return;
+            ast = "rechts"; s = -b + a/(WELT.ymax + 1.5 - c); tAlt = null;
+            setBool("schlittenDa", true);
+            animId = requestAnimationFrame(schritt);
+          }, 500);
+          return;
+        }
+      }
+      if (y < WELT.ymin - 2.5*K){
+        return ergebnis({art: okB ? "dach" : (-b < x0 ? "links" : "rechts")});
+      }
+    } else {
+      s = s + ds;
+      y = f(s);
+      if (lv.stern && !sternVorbei && s >= auf.xS){
+        sternVorbei = true;
+        if (okA && okB){ sternGeholt = true; setBool("sternZeigen", false); setBool("sternDrauf", true); }
+        else sternUeber = f(auf.xS) > auf.yS;
+      }
+      if (s > WELT.xmax + 2.5*K || y < WELT.ymin - 2.5*K){
+        return ergebnis({art: sternGeholt ? "treffer" : (sternUeber ? "ueber" : "unter")});
+      }
+    }
     const l = Math.hypot(1, fs(s));
     setzeSchlitten(s, y, 1/l, fs(s)/l);
-    const imSchornstein = y < SCHORNSTEIN_Y && Math.abs(s - (-m.bF)) < 0.235*KH;
-    if (imSchornstein && Math.abs(b - m.bF) < 0.01 && Math.abs(c - m.cF) < 0.01){
-      api.setVisible("Schlitten", false); landung(); return;
-    }
-    if (y < WELT.ymin - 2.5*K || s > WELT.xmax + 2*K){ landung(); return; }
     animId = requestAnimationFrame(schritt);
   }
   animId = requestAnimationFrame(schritt);
 }
-function landung(){
+
+function ergebnis(r){
   stoppeFlug();
-  const m = MISSIONEN[nr];
-  const treffer = Math.abs(b - m.bF) < 0.01 && Math.abs(c - m.cF) < 0.01;
-  if (treffer){
-    meldung("<b>Ho, ho, ho! Volltreffer!</b> Das Geschenk ist im Schornstein.", "gut");
-    if (!geschafft.has(nr)){
-      geschafft.add(nr);
-      meineSterne++; $("meineSterne").textContent = meineSterne;
-      sternFuerKlasse();
-    }
+  const lv = LEVELS[L];
+  if (r.art === "treffer"){
+    meineSterne++; $("meineSterne").textContent = meineSterne;
+    treffer[L]++; merken(); baueLevelLeiste();
+    sternFuerKlasse();
+    const text = lv.stern ? "<b>Ho, ho, ho! Geschenk abgegeben und Stern eingesammelt!</b>"
+                          : "<b>Ho, ho, ho! Volltreffer!</b> Das Geschenk ist im Schornstein.";
+    meldung(text + (zaehlerDa ? "" : "<br>Hand hoch: Euer Stern kommt vorne aufs Klassenziel!"), "gut");
     $("losKnopf").classList.add("versteckt");
+    const aufsteigen = treffer[L] >= lv.aufstieg && L < LEVELS.length - 1;
+    $("weiterKnopf").textContent = aufsteigen ? `Weiter zu Level ${L+2} →` : "Nächstes Haus →";
+    $("weiterKnopf").dataset.aufsteigen = aufsteigen ? "1" : "";
     $("weiterKnopf").classList.remove("versteckt");
-    $("weiterKnopf").textContent = (nr < MISSIONEN.length - 1) ? "Nächstes Haus →" : "Level geschafft! Nochmal von vorne";
-  } else {
-    const links = -b < -m.bF;
-    meldung(`Daneben! Der Schlitten ist <b>${links ? "links" : "rechts"}</b> vom Schornstein nach unten gesaust. Wo muss die senkrechte Asymptote liegen?`, "schlecht");
+    $("nochmalKnopf").classList.toggle("versteckt", !aufsteigen);
+    return;
   }
+  const texte = {
+    links:  "Daneben! Der Schlitten ist <b>links</b> vom Schornstein nach unten gesaust. Wo muss die senkrechte Asymptote liegen?",
+    rechts: "Daneben! Der Schlitten ist <b>rechts</b> vom Schornstein nach unten gesaust. Wo muss die senkrechte Asymptote liegen?",
+    dach:   "Die Asymptote stimmt, aber die Hyperbel ist so breit, dass der Schlitten aufs Dach kracht. Prüf dein <b>a</b>.",
+    ueber:  "Geschenk abgegeben, aber den Stern verpasst: Der Schlitten ist <b>über</b> den Stern geflogen. Prüf dein <b>a</b>.",
+    unter:  "Geschenk abgegeben, aber den Stern verpasst: Der Schlitten ist <b>unter</b> dem Stern durchgeflogen. Prüf dein <b>a</b>."
+  };
+  meldung(texte[r.art], "schlecht");
+  setTimeout(() => { if (!fliegt) schlittenZumStart(); }, 700);    // wieder an den Start, Meldung bleibt
 }
 
 /* ============================================================
-   Klassenziel (nur ein Zähler auf dem eigenen Server, keine Namen)
+   KLASSENZIEL (nur ein Zähler, keine Namen; ohne Server: Handbetrieb)
    ============================================================ */
 function sternFuerKlasse(){
+  if (!zaehlerDa) return;
   fetch("sterne.php", {method:"POST", headers:{"Content-Type":"application/x-www-form-urlencoded"}, body:"aktion=plus", cache:"no-store"})
     .then(r => r.ok ? r.json() : null).then(zeigeKlasse).catch(() => {});
 }
 function zeigeKlasse(d){
   if (!d || typeof d.sterne !== "number") return;
+  zaehlerDa = true;
   const el = $("klasseAnzeige");
   el.textContent = `Klasse: ${d.sterne} / ${d.ziel}`;
   el.classList.remove("versteckt");
@@ -292,25 +587,51 @@ function zeigeKlasse(d){
 fetch("sterne.php", {cache:"no-store"}).then(r => r.ok ? r.json() : null).then(zeigeKlasse).catch(() => {});
 
 /* ============================================================
-   Bedienelemente
+   BEDIENELEMENTE
    ============================================================ */
-$("bRegler").addEventListener("input", e => { b = +e.target.value; zeigeWerte(); });
-$("cRegler").addEventListener("input", e => { c = +e.target.value; zeigeWerte(); });
-document.querySelectorAll(".knopfklein").forEach(k => k.addEventListener("click", () => {
-  const ziel = k.dataset.ziel, schritt = +k.dataset.schritt;
-  const r = $(ziel + "Regler");
-  const v = Math.max(+r.min, Math.min(+r.max, (ziel === "b" ? b : c) + schritt));
-  if (ziel === "b") b = v; else c = v;
+["a","b","c"].forEach(p => $(p + "Regler").addEventListener("input", e => {
+  const v = +e.target.value; if (p === "a") a = v; if (p === "b") b = v; if (p === "c") c = v; zeigeWerte();
+}));
+document.querySelectorAll(".knopfklein[data-ziel]").forEach(k => k.addEventListener("click", () => {
+  const p = k.dataset.ziel, r = $(p + "Regler");
+  const alt = p === "a" ? a : p === "b" ? b : c;
+  const v = runde(Math.max(+r.min, Math.min(+r.max, alt + +k.dataset.schritt)));
+  if (p === "a") a = v; if (p === "b") b = v; if (p === "c") c = v;
   zeigeWerte();
 }));
-$("asyCheck").addEventListener("change", e => { if (api) api.setValue("asyZeigen", e.target.checked ? 1 : 0); zeigeWerte(); });
+// Eingabefelder: Grafik erst wieder beim Losfliegen zeigen
+["aFeld","bFeld","cFeld"].forEach(id => $(id).addEventListener("input", () => {
+  if (fliegt) return; graphSichtbar(false); leseFelder();
+}));
+document.querySelectorAll(".vz").forEach(k => k.addEventListener("click", () => {
+  const feld = $(k.dataset.feld); const t = feld.value.trim().replace(/−/g, "-");
+  feld.value = t.startsWith("-") ? t.slice(1) : "-" + t;
+  feld.dispatchEvent(new Event("input"));
+}));
+$("termFeld").addEventListener("input", () => { if (fliegt) return; graphSichtbar(false); leseTerm(); });
+document.querySelectorAll("#tasten button").forEach(k => k.addEventListener("click", () => {
+  const feld = $("termFeld"), t = k.dataset.t;
+  feld.value = t === "⌫" ? feld.value.slice(0, -1) : feld.value + t;
+  feld.dispatchEvent(new Event("input"));
+}));
+document.querySelectorAll("#feldBox input, #termFeld").forEach(el => el.addEventListener("keydown", e => { if (e.key === "Enter"){ e.target.blur(); losfliegen(); } }));
+$("asyCheck").addEventListener("change", e => { setBool("asyZeigen", e.target.checked); zeigeWerte(); });
 $("losKnopf").addEventListener("click", losfliegen);
 $("startKnopf").addEventListener("click", () => { schlittenZumStart(); meldung(""); });
-$("resetKnopf").addEventListener("click", () => { a = 1; b = 0; c = 0; zeigeWerte(); schlittenZumStart(); meldung(""); });
-$("weiterKnopf").addEventListener("click", () => ladeMission((nr + 1) % MISSIONEN.length));
+$("resetKnopf").addEventListener("click", () => {
+  const lv = LEVELS[L];
+  if (lv.modus === "regler"){ a = 1; b = 0; c = 0; zeigeWerte(); }
+  if (lv.modus === "feld"){ ["aFeld","bFeld","cFeld"].forEach(id => $(id).value = ""); leseFelder(); graphSichtbar(false); }
+  if (lv.modus === "term"){ $("termFeld").value = ""; leseTerm(); graphSichtbar(false); }
+  schlittenZumStart(); meldung("");
+});
+$("weiterKnopf").addEventListener("click", () => {
+  if ($("weiterKnopf").dataset.aufsteigen) ladeLevel(L + 1); else neueRunde();
+});
+$("nochmalKnopf").addEventListener("click", neueRunde);
 
 /* ============================================================
-   GeoGebra einbetten (lokale Kopie, keine Verbindung zu geogebra.org)
+   GEOGEBRA EINBETTEN (lokale Kopie, keine Verbindung zu geogebra.org)
    ============================================================ */
 function groesse(){
   const bu = $("buehne");
@@ -321,10 +642,8 @@ function groesse(){
   if (h > bh){ h = bh; w = Math.round(bh * ratio); }
   return {w: Math.max(320, w), h: Math.max(240, h)};
 }
-function ausschnitt(){
-  api.setCoordSystem(WELT.xmin, WELT.xmax, WELT.ymin, WELT.ymax);
-}
-let start = groesse();
+function ausschnitt(){ api.setCoordSystem(WELT.xmin, WELT.xmax, WELT.ymin, WELT.ymax); }
+const start = groesse();
 $("ggbRahmen").style.width = start.w + "px";
 $("ggbRahmen").style.height = start.h + "px";
 
@@ -343,8 +662,8 @@ const params = {
     $("laden").remove();
     api.setValue("k", K); api.setValue("kH", KH); api.setValue("boden", WELT.ymin);
     ausschnitt();
-    zeigeWerte();
-    ladeMission(0);
+    $("meineSterne").textContent = meineSterne;
+    ladeLevel(L);
   }
 };
 const applet = new GGBApplet(params, true);
@@ -361,6 +680,9 @@ window.addEventListener("resize", () => {
     api.setSize(g.w, g.h); ausschnitt();
   }, 150);
 });
+
+/* Für Tests und Vorführung: Lösung in der Konsole anzeigen */
+window.loesung = () => auf;
 </script>
 </body>
 </html>
